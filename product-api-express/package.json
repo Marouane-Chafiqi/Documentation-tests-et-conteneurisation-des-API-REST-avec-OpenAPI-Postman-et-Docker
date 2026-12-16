@@ -1,0 +1,4 @@
+{ "name": "product-api-express", "version": "1.0.0",
+  "scripts": { "start": "node src/index.js", "test": "mocha --exit" },
+  "dependencies": { "express": "^4.21.0", "mysql2": "^3.11.0", "swagger-ui-express": "^5.0.1", "js-yaml": "^4.1.0" },
+  "devDependencies": { "mocha": "^10.7.0", "supertest": "^7.0.0" } }

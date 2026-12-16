@@ -1,0 +1,38 @@
+openapi: 3.0.0
+info: { title: Product API – Express, version: "1.0" }
+security: [ { bearer: [] } ]
+paths:
+  /api/products:
+    get:
+      summary: Récupérer tous les produits
+      responses:
+        "200": { description: Liste, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Product" } } } } }
+        "401": { description: Clé API invalide }
+    post:
+      summary: Créer un produit
+      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/ProductInput" } } } }
+      responses:
+        "201": { description: Produit créé, content: { application/json: { schema: { $ref: "#/components/schemas/Product" } } } }
+        "400": { description: Requête invalide }
+        "401": { description: Clé API invalide }
+  /api/products/{id}/price:
+    patch:
+      summary: Modifier le prix
+      parameters: [ { name: id, in: path, required: true, schema: { type: integer } } ]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [price], properties: { price: { type: number, minimum: 0 } } } } } }
+      responses:
+        "200": { description: Prix modifié }
+        "400": { description: Requête invalide }
+        "401": { description: Clé API invalide }
+        "404": { description: Produit introuvable }
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer }
+  schemas:
+    Product:
+      type: object
+      properties: { id: { type: integer }, name: { type: string }, price: { type: number } }
+    ProductInput:
+      type: object
+      required: [name, price]
+      properties: { name: { type: string }, price: { type: number, minimum: 0 } }

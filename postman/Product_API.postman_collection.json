@@ -1,0 +1,112 @@
+{
+ "info": {
+  "name": "Product API",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "item": [
+  {
+   "name": "Create Product",
+   "request": {
+    "method": "POST",
+    "url": "{{baseUrl}}/api/products",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{API_KEY}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     },
+     {
+      "key": "Accept",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"name\":\"Clavier mécanique\",\"price\":79.99}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('Status 201', () => pm.response.to.have.status(201));",
+       "const j=pm.response.json(); pm.test('id', () => pm.expect(j).to.have.property('id')); pm.collectionVariables.set('id', j.id);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Get Products",
+   "request": {
+    "method": "GET",
+    "url": "{{baseUrl}}/api/products",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{API_KEY}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     },
+     {
+      "key": "Accept",
+      "value": "application/json"
+     }
+    ]
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('Status 200', () => pm.response.to.have.status(200));",
+       "pm.test('Array not empty', () => pm.expect(pm.response.json().length).to.be.above(0));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Update Price",
+   "request": {
+    "method": "PATCH",
+    "url": "{{baseUrl}}/api/products/{{id}}/price",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{API_KEY}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     },
+     {
+      "key": "Accept",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"price\":59.5}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('Status 200', () => pm.response.to.have.status(200));",
+       "pm.test('price', () => pm.expect(pm.response.json().price).to.eql(59.5));"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
